@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-    <title>⚡ HYPE FOLDERS · dark vault edition</title>
+    <title>❄️ HYPE FOLDERS · merry christmas vault edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
@@ -11,17 +11,18 @@
     <script src="config.js"></script>
     <style>
         :root {
-            --bg-dark: #090912;
-            --bg-surface: rgba(18, 18, 32, 0.78);
-            --bg-card: rgba(22, 22, 40, 0.72);
-            --bg-card-hover: rgba(30, 29, 54, 0.92);
-            --border-subtle: rgba(148, 163, 255, 0.14);
-            --border-glow: rgba(139, 92, 246, 0.55);
-            --text-main: #f4f5ff;
-            --text-muted: #9ea3c7;
-            --accent-primary: #8b5cf6;
-            --accent-secondary: #22d3ee;
-            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #22d3ee 100%);
+            --bg-dark: #07110d;
+            --bg-surface: rgba(13, 27, 22, 0.82);
+            --bg-card: rgba(17, 34, 27, 0.78);
+            --bg-card-hover: rgba(25, 48, 39, 0.94);
+            --border-subtle: rgba(251, 191, 36, 0.16);
+            --border-glow: rgba(239, 68, 68, 0.62);
+            --text-main: #f5f9f6;
+            --text-muted: #a6bdb0;
+            --accent-primary: #dc2626;
+            --accent-secondary: #fbbf24;
+            --accent-pine: #16a34a;
+            --accent-gradient: linear-gradient(135deg, #dc2626 0%, #fbbf24 52%, #16a34a 100%);
         }
 
         * {
@@ -38,14 +39,65 @@
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-dark);
             background-image:
-                radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.12), transparent 45%),
-                radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.14), transparent 50%);
+                radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.2), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(22, 163, 74, 0.18), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.12), transparent 50%);
             min-height: 100vh;
             color: var(--text-main);
             padding: 1.2rem 1rem 3rem;
             position: relative;
             overflow-x: hidden;
+        }
+
+        /* Pisca-pisca natalino */
+        .xmas-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 18px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 2100;
+        }
+        .xmas-lights span {
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+            animation: xmasBlink 1.8s infinite alternate;
+            transform-origin: top center;
+        }
+        .xmas-lights span:nth-child(4n+1) { background: #ef4444; box-shadow: 0 2px 12px #ef4444; animation-delay: 0s; }
+        .xmas-lights span:nth-child(4n+2) { background: #22c55e; box-shadow: 0 2px 12px #22c55e; animation-delay: 0.4s; }
+        .xmas-lights span:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 2px 12px #fbbf24; animation-delay: 0.8s; }
+        .xmas-lights span:nth-child(4n+4) { background: #e0f2fe; box-shadow: 0 2px 12px #38bdf8; animation-delay: 1.2s; }
+
+        @keyframes xmasBlink {
+            0% { opacity: 0.35; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* Neve caindo */
+        .snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: #ffffff;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.85;
+            animation: snowFall linear infinite;
+        }
+        @keyframes snowFall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+            100% { transform: translateY(110vh) translateX(32px) rotate(360deg); }
         }
 
         /* Grelha subtil de fundo */
@@ -70,7 +122,7 @@
             width: 0%;
             background: var(--accent-gradient);
             z-index: 2000;
-            box-shadow: 0 0 12px rgba(139, 92, 246, 0.75);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
             transition: width 0.08s linear;
         }
 
@@ -112,7 +164,7 @@
             z-index: 2;
         }
 
-        /* Cabeçalho novo em barra de vidro escuro */
+        /* Cabeçalho em barra de vidro natalino */
         .topbar {
             background: var(--bg-surface);
             backdrop-filter: blur(20px);
@@ -132,7 +184,7 @@
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .topbar.is-stuck {
-            border-color: rgba(139, 92, 246, 0.38);
+            border-color: rgba(239, 68, 68, 0.42);
             box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.82);
         }
 
@@ -149,9 +201,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
+            color: #07110d;
             font-size: 1.15rem;
-            box-shadow: 0 8px 22px rgba(139, 92, 246, 0.45);
+            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.45);
         }
         .brand-text h1 {
             font-size: 1.45rem;
@@ -177,9 +229,41 @@
             animation: pulseDot 2s infinite ease-in-out;
         }
 
+        /* Banner Merry Christmas */
+        .xmas-banner {
+            margin-top: 1.15rem;
+            background: linear-gradient(120deg, rgba(220, 38, 38, 0.24), rgba(22, 163, 74, 0.22));
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            border-radius: 20px;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .xmas-banner-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #fef3c7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .xmas-banner-tag {
+            background: var(--accent-gradient);
+            color: #07110d;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
         .tg-pill {
-            background: rgba(139, 92, 246, 0.14);
-            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.42);
             color: #ffffff;
             padding: 0.62rem 1.25rem;
             border-radius: 999px;
@@ -198,19 +282,20 @@
         }
         .tg-pill:hover {
             background: var(--accent-gradient);
+            color: #07110d;
             border-color: transparent;
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px -8px rgba(139, 92, 246, 0.55);
+            box-shadow: 0 12px 24px -8px rgba(220, 38, 38, 0.55);
         }
         .tg-pill:hover i.fa-telegram-plane {
-            color: #fff;
+            color: #07110d;
             transform: translate(2px, -2px);
         }
 
         /* Faixa carrossel contínua (Ticker) */
         .marquee-strip {
-            margin-top: 1.25rem;
-            background: rgba(16, 16, 30, 0.75);
+            margin-top: 1.15rem;
+            background: rgba(13, 27, 22, 0.8);
             border: 1px solid var(--border-subtle);
             border-radius: 18px;
             overflow: hidden;
@@ -242,7 +327,7 @@
             white-space: nowrap;
         }
         .marquee-item:hover {
-            background: rgba(139, 92, 246, 0.22);
+            background: rgba(220, 38, 38, 0.24);
             border-color: var(--border-glow);
             transform: translateY(-1px);
         }
@@ -250,12 +335,17 @@
             color: var(--accent-secondary);
             font-weight: 700;
         }
+        .marquee-old {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-size: 0.74rem;
+        }
 
         /* Secção de Carrossel em Destaque (Spotlight) */
         .spotlight-section {
             margin-top: 1.8rem;
-            background: linear-gradient(145deg, rgba(24, 22, 46, 0.88), rgba(14, 15, 28, 0.92));
-            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: linear-gradient(145deg, rgba(34, 18, 22, 0.88), rgba(10, 24, 18, 0.94));
+            border: 1px solid rgba(251, 191, 36, 0.32);
             border-radius: 28px;
             padding: 1.4rem;
             box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
@@ -312,7 +402,7 @@
         .spotlight-media {
             border-radius: 20px;
             overflow: hidden;
-            background: #101020;
+            background: #0a1410;
             border: 1px solid rgba(255, 255, 255, 0.1);
             aspect-ratio: 4 / 3;
             display: flex;
@@ -335,12 +425,33 @@
             gap: 12px;
             flex-wrap: wrap;
         }
+        .spotlight-price-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .old-price {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
         .spotlight-price {
             background: var(--accent-gradient);
-            color: #fff;
+            color: #07110d;
             padding: 0.28rem 0.95rem;
             border-radius: 999px;
             font-size: 1rem;
+            font-weight: 800;
+        }
+        .promo-badge {
+            background: rgba(220, 38, 38, 0.25);
+            border: 1px solid rgba(239, 68, 68, 0.65);
+            color: #fecaca;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
             font-weight: 700;
         }
         .spotlight-info p {
@@ -431,7 +542,7 @@
             transform: translateY(-6px);
             background: var(--bg-card-hover);
             border-color: var(--border-glow);
-            box-shadow: 0 24px 46px -14px rgba(109, 40, 217, 0.35);
+            box-shadow: 0 24px 46px -14px rgba(220, 38, 38, 0.35);
         }
 
         .card-content {
@@ -446,7 +557,7 @@
             border-radius: 17px;
             overflow: hidden;
             margin-bottom: 1rem;
-            background: #0e0e1c;
+            background: #0a1410;
             border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
@@ -460,7 +571,7 @@
             object-fit: contain;
             display: block;
             transition: transform 0.45s ease;
-            background: #101020;
+            background: #0a1410;
         }
         .product-card:hover .img-wrapper img {
             transform: scale(1.04);
@@ -478,12 +589,24 @@
             flex-wrap: wrap;
             gap: 0.45rem;
         }
+        .price-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .price-old {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
         .price {
-            background: rgba(139, 92, 246, 0.18);
-            border: 1px solid rgba(139, 92, 246, 0.45);
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.45);
             padding: 0.22rem 0.8rem;
             border-radius: 999px;
-            color: #e9d5ff;
+            color: #fde68a;
             font-size: 0.92rem;
             font-weight: 700;
             white-space: nowrap;
@@ -530,20 +653,21 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .btn-preview:hover {
-            background: rgba(34, 211, 238, 0.14);
-            border-color: rgba(34, 211, 238, 0.45);
-            color: #a5f3fc;
+            background: rgba(22, 163, 74, 0.2);
+            border-color: rgba(74, 222, 128, 0.45);
+            color: #bbf7d0;
         }
 
         .btn-buy {
             background: var(--accent-gradient);
-            color: #ffffff;
-            box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.6);
+            color: #07110d;
+            font-weight: 700;
+            box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.6);
         }
         .btn-buy:hover {
             filter: brightness(1.1);
             transform: translateY(-1px);
-            box-shadow: 0 12px 24px -6px rgba(139, 92, 246, 0.75);
+            box-shadow: 0 12px 24px -6px rgba(220, 38, 38, 0.75);
         }
 
         /* Botão voltar ao topo */
@@ -555,9 +679,9 @@
             height: 44px;
             border-radius: 14px;
             background: var(--accent-gradient);
-            color: #fff;
+            color: #07110d;
             border: none;
-            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.5);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.5);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -577,11 +701,11 @@
             transform: translateY(-3px);
         }
 
-        /* Modais em tema escuro */
+        /* Modais em tema natalino escuro */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(4, 4, 10, 0.76);
+            background: rgba(4, 10, 7, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             display: flex;
@@ -600,8 +724,8 @@
         .modal-card {
             max-width: 700px;
             width: 100%;
-            background: #131324;
-            border: 1px solid rgba(139, 92, 246, 0.35);
+            background: #0d1b16;
+            border: 1px solid rgba(251, 191, 36, 0.35);
             border-radius: 28px;
             padding: 1.5rem;
             box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.85);
@@ -653,7 +777,7 @@
         }
         .modal-body::-webkit-scrollbar { width: 6px; }
         .modal-body::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 10px; }
-        .modal-body::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 10px; }
+        .modal-body::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.35); border-radius: 10px; }
 
         .modal-view-animate {
             animation: modalPop 0.26s ease both;
@@ -663,7 +787,7 @@
             width: 100%;
             border-radius: 20px;
             overflow: hidden;
-            background: #090912;
+            background: #07110d;
             border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
@@ -698,8 +822,8 @@
             background: var(--accent-gradient);
             padding: 0.25rem 0.95rem;
             border-radius: 999px;
-            color: #fff;
-            font-weight: 700;
+            color: #07110d;
+            font-weight: 800;
             font-size: 0.95rem;
         }
 
@@ -725,7 +849,7 @@
             width: 100%;
         }
         .payment-option-btn:hover {
-            background: rgba(139, 92, 246, 0.16);
+            background: rgba(220, 38, 38, 0.18);
             border-color: var(--border-glow);
             transform: translateX(4px);
         }
@@ -771,7 +895,7 @@
             font-size: 0.86rem;
         }
         .network-item:hover {
-            background: rgba(139, 92, 246, 0.2);
+            background: rgba(220, 38, 38, 0.22);
             border-color: var(--border-glow);
             transform: translateY(-2px);
         }
@@ -803,11 +927,11 @@
 
         .btn-dm {
             background: var(--accent-gradient);
-            color: #fff;
+            color: #07110d;
             border: none;
             padding: 0.92rem 1.6rem;
             border-radius: 999px;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 1rem;
             display: inline-flex;
             align-items: center;
@@ -815,7 +939,7 @@
             gap: 10px;
             cursor: pointer;
             transition: all 0.25s ease;
-            box-shadow: 0 10px 24px -6px rgba(139, 92, 246, 0.65);
+            box-shadow: 0 10px 24px -6px rgba(220, 38, 38, 0.65);
             width: 100%;
             margin-top: 0.8rem;
         }
@@ -834,13 +958,13 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
         .dm-info {
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px solid rgba(139, 92, 246, 0.25);
+            background: rgba(220, 38, 38, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.28);
             padding: 0.85rem 1rem;
             border-radius: 14px;
             margin-bottom: 0.8rem;
             font-size: 0.9rem;
-            color: #e2e4ff;
+            color: #fef3c7;
             line-height: 1.45;
         }
 
@@ -852,10 +976,10 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            opacity: 0.7;
+            opacity: 0.75;
         }
-        .footer-wave i.fa-gem {
-            color: var(--accent-primary);
+        .footer-wave i.fa-snowflake {
+            color: var(--accent-secondary);
         }
 
         @media (max-width: 720px) {
@@ -880,24 +1004,34 @@
     </style>
 </head>
 <body>
+    <div class="xmas-lights" id="xmasLights"></div>
+    <div class="snow-container" id="snowContainer"></div>
     <div class="bg-grid"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <div class="container">
         <header class="topbar" id="mainTopbar">
             <div class="brand">
-                <div class="brand-mark"><i class="fas fa-bolt"></i></div>
+                <div class="brand-mark"><i class="fas fa-holly-berry"></i></div>
                 <div class="brand-text">
                     <h1>hype folders</h1>
-                    <p><span class="live-dot"></span> instant preview · buy now</p>
+                    <p><span class="live-dot"></span> merry christmas · holiday promo</p>
                 </div>
             </div>
-            <a href="https://t.me/magicS3LLER" target="_blank" class="tg-pill">
+            <a href="https://t.me/hypesalles" target="_blank" class="tg-pill">
                 <i class="fab fa-telegram-plane"></i>
-                <span>@magicS3LLER</span>
+                <span>@hypesalles</span>
                 <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.72rem; opacity: 0.8;"></i>
             </a>
         </header>
+
+        <div class="xmas-banner" role="region" aria-label="Merry Christmas promotion">
+            <div class="xmas-banner-title">
+                <i class="fas fa-sleigh"></i>
+                <span>Merry Christmas! Holiday vault edition</span>
+            </div>
+            <span class="xmas-banner-tag">Season Special</span>
+        </div>
 
         <!-- Carrossel contínuo de destaques -->
         <div class="marquee-strip" aria-label="Trending folders">
@@ -907,7 +1041,7 @@
         <!-- Carrossel interativo em destaque -->
         <section class="spotlight-section" aria-label="Featured folder carousel">
             <div class="spotlight-top">
-                <span class="spotlight-label"><i class="fas fa-fire"></i> Spotlight Carousel</span>
+                <span class="spotlight-label"><i class="fas fa-snowflake"></i> Merry Christmas Spotlight</span>
                 <div class="carousel-controls">
                     <button class="carousel-btn" id="prevSlideBtn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
                     <button class="carousel-btn" id="nextSlideBtn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
@@ -926,7 +1060,7 @@
 
         <div class="footer-wave">
             <i class="fas fa-circle" style="font-size: 0.28rem;"></i>
-            <i class="fas fa-gem"></i>
+            <i class="fas fa-snowflake"></i>
             <i class="fas fa-circle" style="font-size: 0.28rem;"></i>
         </div>
     </div>
@@ -950,7 +1084,7 @@
     <div class="modal-overlay" id="buyModal">
         <div class="modal-card">
             <div class="modal-header">
-                <h3 id="buyModalTitle">💎 Complete your purchase</h3>
+                <h3 id="buyModalTitle">🎄 Merry Christmas · Complete purchase</h3>
                 <button class="close-modal" id="closeBuyBtn"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body" id="buyModalBody"></div>
@@ -961,49 +1095,77 @@
         (function() {
             "use strict";
 
-            const TELEGRAM_USERNAME = "magicS3LLER";
+            // Efeitos natalinos (pisca-pisca e neve)
+            const lightsEl = document.getElementById('xmasLights');
+            if (lightsEl) {
+                const count = Math.floor(window.innerWidth / 55);
+                for (let i = 0; i < count; i++) {
+                    lightsEl.appendChild(document.createElement('span'));
+                }
+            }
+            const snowEl = document.getElementById('snowContainer');
+            if (snowEl) {
+                const flakes = ['❄', '❅', '•'];
+                for (let i = 0; i < 42; i++) {
+                    const flake = document.createElement('div');
+                    flake.className = 'snowflake';
+                    flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                    flake.style.left = Math.random() * 100 + 'vw';
+                    flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                    flake.style.opacity = (Math.random() * 0.6 + 0.3).toFixed(2);
+                    flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                    flake.style.animationDelay = (Math.random() * 8) + 's';
+                    snowEl.appendChild(flake);
+                }
+            }
+
+            const TELEGRAM_USERNAME = "hypesalles";
 
             const products = [
                 { id: 1, name: "MOM AND SON", price: 40, description: "MOM AND SON GET FUCKED BEST STUFF 30GB.", image: "assets/1.jpeg", preview: "assets/videos/1.mp4" },
-                { id: 2, name: "AMELIA BLONDE", price: 35, description: "50GB REAL GIRL , SEX AND CP.", image: "assets/2.jpeg", preview: "assets/videos/2.mp4" },
+                { id: 2, name: "AMELIA BLONDE", price: 40, description: "50GB REAL GIRL , SEX AND CP.", image: "assets/2.jpeg", preview: "assets/videos/2.mp4" },
                 { id: 3, name: "ALL TEENS 1TB", price: 100, description: "MOORE THAN 120.000 FILES OF TEENS RARE.", image: "assets/3.jpeg", preview: "assets/videos/40.mp4" },
-                { id: 4, name: "RAPE TEEN", price: 35, description: "RARE RAPE TEEN / 20GB NEW STUFF .", image: "assets/4.jpeg", preview: "assets/videos/4.mp4" },
+                { id: 4, name: "RAPE TEEN", price: 40, description: "RARE RAPE TEEN / 20GB NEW STUFF .", image: "assets/4.jpeg", preview: "assets/videos/4.mp4" },
                 { id: 5, name: "OMEGLE FULL", price: 85, description: "MORE THAN 120GB.", image: "assets/5.jpeg", preview: "assets/videos/5.mp4" },
-                { id: 6, name: "HIGH SCHOOL TEEN", price: 35, description: "HIGH SCHOOL MORE THAN 35GB.", image: "assets/6.jpeg", preview: "assets/videos/IMG_0969.mp4" },
+                { id: 6, name: "HIGH SCHOOL TEEN", price: 40, description: "HIGH SCHOOL MORE THAN 35GB.", image: "assets/6.jpeg", preview: "assets/videos/IMG_0969.mp4" },
                 { id: 7, name: "ALL CONTENT 30TB", price: 200, description: "ALL CP / ALL TEENS / ALL VIP CHANNELS AND UPDATES EVERY WEEK.", image: "assets/7.jpeg", preview: "assets/videos/7.mp4" },
-                { id: 8, name: "LIZZY AND BRO", price: 35, description: "MORE THAN 45GB.", image: "assets/8.jpeg", preview: "assets/videos/8.mp4" },
+                { id: 8, name: "LIZZY AND BRO", price: 40, description: "MORE THAN 45GB.", image: "assets/8.jpeg", preview: "assets/videos/8.mp4" },
                 { id: 9, name: "CP 1", price: 40, description: " BEST CP MORE THAN 25GB.", image: "assets/9.jpeg", preview: "assets/videos/9.mp4" },
-                { id: 10, name: "CP 3", price: 35, description: "MORE THAN 30GB.", image: "assets/00.jpeg", preview: "assets/videos/10.mp4" },
+                { id: 10, name: "CP 3", price: 40, description: "MORE THAN 30GB.", image: "assets/00.jpeg", preview: "assets/videos/10.mp4" },
                 { id: 11, name: "PREMIUM VIP 8-17🔥", price: 40, description: "MORE THAN 1590 VIDEOS.", image: "assets/11.jpeg", preview: "assets/videos/11.mp4" },
-                { id: 12, name: "DESIRE GARCIA", price: 35, description: "MORE THAN 30GB.", image: "assets/12.jpeg", preview: "assets/videos/12.mp4" },
-                { id: 13, name: "INAVAK AND BRO", price: 35, description: "MORE THAN 45GB.", image: "assets/13.jpeg", preview: "assets/videos/13.mp4" },
+                { id: 12, name: "DESIRE GARCIA", price: 40, description: "MORE THAN 30GB.", image: "assets/12.jpeg", preview: "assets/videos/12.mp4" },
+                { id: 13, name: "INAVAK AND BRO", price: 40, description: "MORE THAN 45GB.", image: "assets/13.jpeg", preview: "assets/videos/13.mp4" },
                 { id: 14, name: "ALL CP 2TB", price: 120, description: "ALL 40 CP FOLDERS RARE AND ALL VIP GROUP.", image: "assets/14.jpeg", preview: "assets/videos/14.mp4" },
-                { id: 15, name: "AYUMI TEEN", price: 35, description: "POSI LEAKS BEST TEEN MORE THAN 20GB.", image: "assets/15.jpeg", preview: "assets/videos/15.mp4" },
-                { id: 16, name: "AVA SHIT", price: 35, description: "SNAPGOD SHIT MORE THAN 30GB.", image: "assets/16.jpeg", preview: "assets/videos/16.mp4" },
-                { id: 17, name: "13-17 TEEN", price: 45, description: "MORE THAN 5900 VIDEOS.", image: "assets/17.jpeg", preview: "assets/videos/17.mp4" },
+                { id: 15, name: "AYUMI TEEN", price: 40, description: "POSI LEAKS BEST TEEN MORE THAN 20GB.", image: "assets/15.jpeg", preview: "assets/videos/15.mp4" },
+                { id: 16, name: "AVA SHIT", price: 40, description: "SNAPGOD SHIT MORE THAN 30GB.", image: "assets/16.jpeg", preview: "assets/videos/16.mp4" },
+                { id: 17, name: "13-17 TEEN", price: 55, description: "MORE THAN 5900 VIDEOS.", image: "assets/17.jpeg", preview: "assets/videos/17.mp4" },
                 { id: 18, name: "DARKZEID", price: 40, description: "FRESH LEAKS FROM 2026 – 35GB OF EXCLUSIVE CONTENT.", image: "assets/18.jpeg", preview: "assets/videos/18.mp4" },
                 { id: 19, name: "IZZY ZOO", price: 40, description: "MEGA PACK  IZZY AND DOG – 80GB.", image: "assets/19.jpeg", preview: "assets/videos/19.mp4" },
                 { id: 20, name: "SNAPGOD FULL", price: 75, description: "ULTRA HD SNAPGOD COLLECTION – 530GB.", image: "assets/20.jpeg", preview: "assets/videos/20.mp4" },
-                { id: 21, name: "EMMI SELLERS", price: 35, description: "BEST TEENS – 25GB.", image: "assets/21.jpeg", preview: "assets/videos/21.mp4" },
-                { id: 22, name: "TEENS CP", price: 45, description: "REAL CP LEAKS – 40GB OF INTIMATE CONTENT.", image: "assets/22.jpeg", preview: "assets/videos/22.mp4" },
+                { id: 21, name: "EMMI SELLERS", price: 40, description: "BEST TEENS – 25GB.", image: "assets/21.jpeg", preview: "assets/videos/21.mp4" },
+                { id: 22, name: "TEENS CP", price: 55, description: "REAL CP LEAKS – 40GB OF INTIMATE CONTENT.", image: "assets/22.jpeg", preview: "assets/videos/22.mp4" },
                 { id: 23, name: "NEW STUFF PYT", price: 70, description: "TOP 114 FOLDERS OF TEENS – 300GB.", image: "assets/23.jpeg", preview: "assets/videos/23.mp4" },
-                { id: 24, name: "CP FATHER DAUGHTER", price: 45, description: "GOLD EDITION – 60GB OF RARE CP CONTENT.", image: "assets/24.jpeg", preview: "assets/videos/24.mp4" },
-                { id: 25, name: "SNAPCHAT LEAKS", price: 35, description: "SNAPCHAT LEAKS – 200GB OF EXCLUSIVE SNAPS.", image: "assets/25.jpeg", preview: "assets/videos/25.mp4" },
-                { id: 26, name: "BABY ASHLEY", price: 35, description: "TIKTOK STARS LEAKS – 55GB OF HOT CONTENT.", image: "assets/26.jpeg", preview: "assets/videos/26.mp4" },
+                { id: 24, name: "CP FATHER DAUGHTER", price: 55, description: "GOLD EDITION – 60GB OF RARE CP CONTENT.", image: "assets/24.jpeg", preview: "assets/videos/24.mp4" },
+                { id: 25, name: "SNAPCHAT LEAKS", price: 40, description: "SNAPCHAT LEAKS – 200GB OF EXCLUSIVE SNAPS.", image: "assets/25.jpeg", preview: "assets/videos/25.mp4" },
+                { id: 26, name: "BABY ASHLEY", price: 40, description: "TIKTOK STARS LEAKS – 55GB OF HOT CONTENT.", image: "assets/26.jpeg", preview: "assets/videos/26.mp4" },
                 { id: 27, name: "AXIOUS PANDA", price: 150, description: "500GB MEGA PACK – ALL TEENS, CP, VIP, AND MORE.", image: "assets/27.jpeg", preview: "assets/videos/27.mp4" },
                 { id: 28, name: "ALL PYT STUFF", price: 100, description: "MEGA BUNDLE - ALL PYT STUFF COMPLETE COLLECTION.", image: "assets/28.jpeg", preview: "" },
                 { id: 29, name: "BLOWJOB", price: 40, description: "BUNDLE - BLOWJOB MEGA COLLECTION.", image: "assets/29.jpeg", preview: "assets/videos/29.mp4" },
-                { id: 30, name: "ANIMAL AND YOUNG GIRLS", price: 45, description: "BUNDLE - ANIMAL AND YOUNG GIRLS ULTIMATE PACK.", image: "assets/30.jpeg", preview: "assets/videos/30.mp4" },
+                { id: 30, name: "ANIMAL AND YOUNG GIRLS", price: 55, description: "BUNDLE - ANIMAL AND YOUNG GIRLS ULTIMATE PACK.", image: "assets/30.jpeg", preview: "assets/videos/30.mp4" },
                 { id: 31, name: "GERMAN TEENS", price: 40, description: "BUNDLE - GERMAN TEENS EXCLUSIVE VAULT.", image: "assets/31.jpeg", preview: "assets/videos/31.mp4" },
-                { id: 32, name: "ELLE GOODMAN", price: 35, description: "BUNDLE - ELLE GOODMAN COMPLETE FOLDER.", image: "assets/32.jpeg", preview: "assets/videos/32.mp4" },
-                { id: 33, name: "SKI WHITE TEENS", price: 35, description: "BUNDLE - SKI WHITE TEENS FULL COLLECTION.", image: "assets/33.jpeg", preview: "assets/videos/33.mp4" },
-                { id: 34, name: "SKI LATINA PYT", price: 35, description: "BUNDLE - SKI LATINA PYT INTENSE PACK.", image: "assets/34.jpeg", preview: "assets/videos/34.mp4" },
-                { id: 35, name: "SKI BLACK PYT", price: 35, description: "BUNDLE - SKI BLACK PYT RARE FILES.", image: "assets/35.jpeg", preview: "assets/videos/35.mp4" },
+                { id: 32, name: "ELLE GOODMAN", price: 40, description: "BUNDLE - ELLE GOODMAN COMPLETE FOLDER.", image: "assets/32.jpeg", preview: "assets/videos/32.mp4" },
+                { id: 33, name: "SKI WHITE TEENS", price: 40, description: "BUNDLE - SKI WHITE TEENS FULL COLLECTION.", image: "assets/33.jpeg", preview: "assets/videos/33.mp4" },
+                { id: 34, name: "SKI LATINA PYT", price: 40, description: "BUNDLE - SKI LATINA PYT INTENSE PACK.", image: "assets/34.jpeg", preview: "assets/videos/34.mp4" },
+                { id: 35, name: "SKI BLACK PYT", price: 40, description: "BUNDLE - SKI BLACK PYT RARE FILES.", image: "assets/35.jpeg", preview: "assets/videos/35.mp4" },
                 { id: 36, name: "ALL VIP GROUPS", price: 100, description: "BUNDLE - ALL VIP GROUPS ACCESS COMBO.", image: "assets/36.jpeg", preview: "" },
                 { id: 37, name: "ULTIMATE TEENS COLLECTION", price: 120, description: "ULTIMATE BUNDLE - COMPLETE TEENS COLLECTION VAULT.", image: "assets/37.jpeg", preview: "" },
-                { id: 38, name: "GAY CP YOUNG", price: 45, description: "BUNDLE - GAY CP YOUNG EXCLUSIVE FILES.", image: "assets/38.jpeg", preview: "assets/videos/38.mp4" },
-                { id: 39, name: "BROTHER AND SIS", price: 45, description: "BUNDLE - BROTHER AND SIS BEST FOLDERS.", image: "assets/39.jpeg", preview: "assets/videos/39.mp4" }
+                { id: 38, name: "GAY CP YOUNG", price: 55, description: "BUNDLE - GAY CP YOUNG EXCLUSIVE FILES.", image: "assets/38.jpeg", preview: "assets/videos/38.mp4" },
+                { id: 39, name: "BROTHER AND SIS", price: 55, description: "BUNDLE - BROTHER AND SIS BEST FOLDERS.", image: "assets/39.jpeg", preview: "assets/videos/39.mp4" }
             ];
+
+            function getEffectivePrice(p) {
+                return typeof p.promoPrice === 'number' ? p.promoPrice : p.price;
+            }
 
             const methodIcons = {
                 pix: 'fa-qrcode',
@@ -1033,13 +1195,16 @@
                 if (!marqueeTrack) return;
                 const sample = products.slice(0, 12);
                 const doubled = [...sample, ...sample];
-                marqueeTrack.innerHTML = doubled.map(p => `
-                    <div class="marquee-item" data-buy='${JSON.stringify({id:p.id, name:p.name, price:p.price})}'>
-                        <i class="fas fa-folder-open" style="color: var(--accent-primary);"></i>
+                marqueeTrack.innerHTML = doubled.map(p => {
+                    const effPrice = getEffectivePrice(p);
+                    return `
+                    <div class="marquee-item" data-buy='${JSON.stringify({id:p.id, name:p.name, price:effPrice})}'>
+                        <i class="fas fa-snowflake" style="color: var(--accent-secondary);"></i>
                         <span>${p.name}</span>
-                        <span class="marquee-price">$${p.price.toFixed(2)}</span>
+                        <span class="marquee-price">$${effPrice.toFixed(2)}</span>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             }
             renderMarquee();
 
@@ -1060,25 +1225,28 @@
                 if (!spotlightStage || !featuredProducts.length) return;
                 currentSlide = (index + featuredProducts.length) % featuredProducts.length;
                 const p = featuredProducts[currentSlide];
-                const priceFmt = p.price.toFixed(2);
+                const effPrice = getEffectivePrice(p);
+                const priceFmt = effPrice.toFixed(2);
                 const hasPreview = p.preview && p.preview.trim() !== '';
 
                 spotlightStage.innerHTML = `
                     <div class="spotlight-stage">
                         <div class="spotlight-media">
                             <img src="${p.image}" alt="${p.name}"
-                                 onerror="this.style.backgroundColor='#101020'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23101020%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%239ea3c7%22%3EImage not found%3C/text%3E%3C/svg%3E';" />
+                                 onerror="this.style.backgroundColor='#0a1410'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%230a1410%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%23a6bdb0%22%3EImage not found%3C/text%3E%3C/svg%3E';" />
                         </div>
                         <div class="spotlight-info">
                             <h2>
                                 <span>${p.name}</span>
-                                <span class="spotlight-price">$${priceFmt}</span>
+                                <span class="spotlight-price-wrap">
+                                    <span class="spotlight-price">$${priceFmt}</span>
+                                </span>
                             </h2>
                             <p>${p.description}</p>
                             <div class="spotlight-actions">
                                 ${hasPreview ? `<button class="btn btn-preview" data-preview='${JSON.stringify({name:p.name, url:p.preview})}'><i class="fas fa-eye"></i> Preview</button>` : ''}
-                                <button class="btn btn-buy" data-buy='${JSON.stringify({id:p.id, name:p.name, price:p.price})}'>
-                                    <i class="fas fa-bolt"></i> Buy now
+                                <button class="btn btn-buy" data-buy='${JSON.stringify({id:p.id, name:p.name, price:effPrice})}'>
+                                    <i class="fas fa-gift"></i> Buy now
                                 </button>
                             </div>
                         </div>
@@ -1159,7 +1327,8 @@
                 if (folderCountBadge) folderCountBadge.textContent = `${products.length} items`;
 
                 grid.innerHTML = products.map(p => {
-                    const priceFmt = p.price.toFixed(2);
+                    const effPrice = getEffectivePrice(p);
+                    const priceFmt = effPrice.toFixed(2);
                     const previewBtn = (p.preview && p.preview.trim() !== '') ?
                         `<button class="btn btn-preview" data-preview='${JSON.stringify({name:p.name, url:p.preview})}'><i class="fas fa-eye"></i> Preview</button>` :
                         '';
@@ -1169,17 +1338,19 @@
                   <div class="card-content">
                     <div class="img-wrapper">
                       <img src="${p.image}" alt="${p.name}" loading="lazy"
-                           onerror="this.style.backgroundColor='#101020'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23101020%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%239ea3c7%22%3EImage not found%3C/text%3E%3C/svg%3E';" />
+                           onerror="this.style.backgroundColor='#0a1410'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%230a1410%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%23a6bdb0%22%3EImage not found%3C/text%3E%3C/svg%3E';" />
                     </div>
                     <div class="product-name">
                       <span>${p.name}</span>
-                      <span class="price">$${priceFmt}</span>
+                      <span class="price-box">
+                        <span class="price">$${priceFmt}</span>
+                      </span>
                     </div>
                     <p class="description">${p.description}</p>
                     <div class="action-group">
                       ${previewBtn}
-                      <button class="btn btn-buy" data-buy='${JSON.stringify({id:p.id, name:p.name, price:p.price})}'>
-                        <i class="fas fa-bolt"></i> Buy now
+                      <button class="btn btn-buy" data-buy='${JSON.stringify({id:p.id, name:p.name, price:effPrice})}'>
+                        <i class="fas fa-gift"></i> Buy now
                       </button>
                     </div>
                   </div>
@@ -1242,7 +1413,7 @@
                     img.alt = data.name || 'Preview';
                     img.loading = 'lazy';
                     img.onerror = () => {
-                        img.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23101020%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%239ea3c7%22%3EPreview not available%3C/text%3E%3C/svg%3E';
+                        img.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%230a1410%22/%3E%3Ctext x=%2220%22 y=%22150%22 font-family=%22Inter%22 font-size=%2216%22 fill=%22%23a6bdb0%22%3EPreview not available%3C/text%3E%3C/svg%3E';
                     };
                     previewContent.appendChild(img);
                 }
@@ -1277,7 +1448,7 @@
             function renderBuyModal(product, view = 'options') {
                 currentBuyProduct = product;
                 buyView = view;
-                const priceFmt = product.price.toFixed(2);
+                const priceFmt = getEffectivePrice(product).toFixed(2);
                 let html = `
               <div class="buy-product-info">
                 <span class="buy-name">${product.name}</span>
@@ -1392,9 +1563,9 @@
                             e.stopPropagation();
                             const network = this.dataset.network;
                             if (currentBuyProduct) {
-                                const priceFmt = currentBuyProduct.price.toFixed(2);
+                                const priceFmt = getEffectivePrice(currentBuyProduct).toFixed(2);
                                 const msg =
-                                    `Hello! I'm interested in buying *${currentBuyProduct.name}* for $${priceFmt}. I would like to pay with *Crypto* using network: *${network}*. Please send me the wallet address. Thank you!`;
+                                    `Merry Christmas! I'm interested in buying *${currentBuyProduct.name}* for $${priceFmt}. I would like to pay with *Crypto* using network: *${network}*. Please send me the wallet address. Thank you!`;
                                 openTelegramDM(msg);
                                 closeBuyModal();
                             }
@@ -1407,7 +1578,7 @@
                         confirmBtn.addEventListener('click', function(e) {
                             e.stopPropagation();
                             if (currentBuyProduct) {
-                                const priceFmt = currentBuyProduct.price.toFixed(2);
+                                const priceFmt = getEffectivePrice(currentBuyProduct).toFixed(2);
                                 const methodLabels = {
                                     pix: 'Pix',
                                     paypal: 'PayPal',
@@ -1418,7 +1589,7 @@
                                 };
                                 const label = methodLabels[buyView] || buyView;
                                 const msg =
-                                    `Hello! I'm interested in buying *${currentBuyProduct.name}* for $${priceFmt}. I would like to pay with *${label}*. Please send me the payment details. Thank you!`;
+                                    `Merry Christmas! I'm interested in buying *${currentBuyProduct.name}* for $${priceFmt}. I would like to pay with *${label}*. Please send me the payment details. Thank you!`;
                                 openTelegramDM(msg);
                                 closeBuyModal();
                             }
@@ -1435,7 +1606,7 @@
 
             function openBuyModal(product) {
                 if (!product) return;
-                document.getElementById('buyModalTitle').textContent = '💎 Complete your purchase';
+                document.getElementById('buyModalTitle').textContent = '🎄 Merry Christmas · Complete purchase';
                 renderBuyModal(product, 'options');
                 buyModal.classList.add('active');
                 document.body.style.overflow = 'hidden';
@@ -1487,7 +1658,7 @@
             closePreview.addEventListener('click', closePreviewModal);
             closeBuyBtn.addEventListener('click', closeBuyModal);
 
-            console.log('⚡ hype folders dark vault loaded');
+            console.log('❄️ hype folders merry christmas vault loaded');
         })();
     </script>
 </body>
